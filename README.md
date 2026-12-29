@@ -6,59 +6,57 @@ Solusi digital untuk mempermudah mahasiswa, dosen, dan organisasi kampus dalam m
 
 ## 🌷 About RuangKu
 
-RuangKu merupakan aplikasi peminjaman ruangan yang dikembangkan untuk membantu pengguna melihat ketersediaan ruangan tanpa harus datang langsung ke gedung Fapertek.
+RuangKu merupakan aplikasi peminjaman ruangan berbasis web yang dikembangkan untuk membantu pengguna melihat ketersediaan ruangan tanpa harus datang langsung ke gedung Fapertek.
 
 Melalui RuangKu, pengguna dapat melihat informasi gedung, ruangan, fasilitas, jadwal penggunaan, serta mengajukan peminjaman ruangan secara digital.
 
-Pada proyek Pengembangan Web Service (PWS), RuangKu dikembangkan dengan memanfaatkan backend dari proyek Pengembangan Aplikasi Mobile (PAM) sebagai dasar pengembangan sistem. Backend tersebut akan disesuaikan kembali dengan kebutuhan Web Service, mulai dari pengelolaan database, pengembangan REST API, autentikasi, dokumentasi API, integrasi frontend, hingga deployment.
+Pada proyek Pengembangan Web Service (PWS), RuangKu dikembangkan dari proyek Pengembangan Aplikasi Mobile (PAM) dengan melakukan penyesuaian backend, migrasi database ke PostgreSQL, pengembangan REST API, autentikasi dan otorisasi, dokumentasi API, integrasi frontend, serta deployment aplikasi.
 
 ---
 
 ## ✨ Main Features ✨
 
-🔐 Registrasi dan login pengguna.
+### 🔐 Authentication & Authorization
+- Registrasi dan login pengguna.
+- Autentikasi menggunakan JSON Web Token (JWT).
+- Access Token dan Refresh Token.
+- Password hashing menggunakan bcrypt.
+- Pembagian hak akses berdasarkan role User dan Admin.
+- Logout dan pengelolaan sesi autentikasi.
 
-👤 Autentikasi menggunakan JSON Web Token (JWT).
+### 👤 User Features
+- Melihat dashboard pengguna.
+- Melihat daftar gedung dan ruangan.
+- Melihat detail ruangan dan fasilitas.
+- Melihat informasi jadwal penggunaan ruangan.
+- Mengajukan peminjaman ruangan.
+- Mengubah pengajuan peminjaman sesuai ketentuan.
+- Mengajukan pembatalan peminjaman.
+- Melihat riwayat peminjaman.
+- Melihat notifikasi.
+- Mengelola profil pengguna.
 
-🔑 Pengelolaan Access Token dan Refresh Token.
+### 🛠️ Admin Features
+- Melihat dashboard Admin.
+- Mengelola data gedung.
+- Mengelola data ruangan.
+- Mengelola data fasilitas.
+- Mengelola relasi fasilitas dan ruangan.
+- Mengelola jadwal penggunaan ruangan.
+- Melihat seluruh pengajuan peminjaman.
+- Menyetujui atau menolak pengajuan peminjaman.
+- Memproses permintaan pembatalan peminjaman.
+- Mengelola profil Admin.
 
-👥 Pembagian hak akses User dan Admin.
-
-🏢 Pengelolaan informasi gedung Fapertek.
-
-🚪 Pengelolaan informasi dan detail ruangan.
-
-🪑 Pengelolaan fasilitas ruangan.
-
-🔗 Pengelolaan relasi fasilitas dan ruangan.
-
-📅 Pengelolaan jadwal penggunaan ruangan.
-
-🔎 Pencarian dan pengecekan ketersediaan ruangan.
-
-📝 Pengajuan peminjaman ruangan.
-
-✏️ Perubahan data pengajuan peminjaman.
-
-✅ Persetujuan dan penolakan peminjaman oleh Admin.
-
-❌ Pembatalan peminjaman ruangan.
-
-🔔 Notifikasi status peminjaman.
-
-📖 Riwayat peminjaman ruangan.
-
-👤 Pengelolaan profil pengguna.
-
-🛡️ Validasi data dan penanganan kesalahan API.
-
-📚 Dokumentasi REST API menggunakan Swagger.
-
-🌐 Integrasi frontend dengan backend.
-
-🚀 Deployment Web Service.
-
-> Fitur di atas merupakan cakupan dan rencana pengembangan RuangKu PWS. Implementasi dan pengujian akan dilakukan secara bertahap sesuai kebutuhan tugas.
+### 📚 Web Service Features
+- REST API dengan response JSON.
+- Pengelolaan data menggunakan Sequelize ORM.
+- Validasi input dan penanganan error.
+- Middleware autentikasi dan otorisasi.
+- Dokumentasi API menggunakan Swagger / OpenAPI.
+- Integrasi frontend dengan backend menggunakan Axios.
+- Database PostgreSQL menggunakan Supabase.
+- Deployment aplikasi melalui Vercel.
 
 ---
 
@@ -68,166 +66,236 @@ Pada proyek Pengembangan Web Service (PWS), RuangKu dikembangkan dengan memanfaa
 |---|---|
 | 🟢 Node.js | JavaScript Runtime |
 | 🚀 Express.js | Backend Framework |
-| 🐬 MySQL | Database pada backend awal PAM |
-| 🐘 PostgreSQL | Target Database PWS |
+| 🐘 PostgreSQL | Relational Database |
 | 🔗 Sequelize | Object Relational Mapping (ORM) |
-| 🔑 JWT | Authentication |
+| ☁️ Supabase | Cloud Database Platform |
+| 🔑 JSON Web Token | Authentication |
 | 🔒 Bcrypt | Password Hashing |
 | ⚙️ Dotenv | Environment Configuration |
 | 📦 Express Validator | Input Validation |
-| 🗄️ Supabase | Target Cloud Database |
-| 📚 Swagger | API Documentation |
-| ⚛️ React.js | Rencana Frontend Library |
-| ⚡ Vite | Rencana Frontend Development Tool |
-| 🎨 Tailwind CSS | Rencana UI Styling |
-| 🔄 Axios | Rencana API Integration |
-| ▲ Vercel | Target Deployment |
+| 📚 Swagger / OpenAPI | API Documentation |
+| ⚛️ React.js | Frontend Library |
+| ⚡ Vite | Frontend Development Tool |
+| 🎨 Tailwind CSS | UI Styling |
+| 🔄 Axios | HTTP Client |
+| 🧭 React Router DOM | Frontend Routing |
+| 🎯 Lucide React | Icon Library |
+| ▲ Vercel | Application Deployment |
 | 🐙 GitHub | Version Control |
 
-Teknologi lanjutan akan disesuaikan dengan hasil pemeriksaan kebutuhan proyek PWS.
+---
+
+## 🌐 Project Links
+
+| Component | Link |
+|---|---|
+| Website RuangKu | https://0246-ruang-ku-pws.vercel.app/ |
+| Swagger API Documentation | https://0246-ruang-ku-pws.vercel.app/api-docs/ |
+| API Health Check | https://0246-ruang-ku-pws.vercel.app/api/health |
+| GitHub Repository | https://github.com/bebyayu246/0246_RuangKu_PWS |
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-RuangKu/
+0246_RuangKu_PWS/
+│
+├── api/
+│   └── index.js
 │
 ├── config/
-│   └── database.js
+│   ├── database.js
+│   └── swagger.js
 │
 ├── controllers/
-│   ├── authController.js
-│   ├── bookingController.js
-│   ├── buildingController.js
-│   ├── facilityController.js
-│   ├── notificationController.js
-│   ├── profileController.js
-│   ├── roomController.js
-│   ├── roomFacilityController.js
-│   └── scheduleController.js
 │
 ├── middleware/
 │   └── authMiddleware.js
 │
 ├── models/
-│   ├── Booking.js
-│   ├── Building.js
-│   ├── Facility.js
-│   ├── Notification.js
-│   ├── Room.js
-│   ├── RoomFacility.js
-│   ├── Schedule.js
-│   ├── User.js
-│   ├── UserDevice.js
-│   └── index.js
 │
 ├── routes/
+│
 ├── scripts/
+│
 ├── services/
+│
+├── public/
+│
+├── src/
+│   ├── components/
+│   │   ├── common/
+│   │   ├── layout/
+│   │   └── ui/
+│   │
+│   ├── context/
+│   ├── hooks/
+│   ├── pages/
+│   │   ├── admin/
+│   │   ├── auth/
+│   │   ├── common/
+│   │   └── user/
+│   │
+│   ├── routes/
+│   ├── services/
+│   ├── utils/
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
 │
 ├── .gitignore
 ├── app.js
 ├── createTables.js
-├── databaseTest.js
+├── index.html
 ├── package.json
 ├── package-lock.json
-└── server.js
+├── server.js
+├── vercel.json
+└── vite.config.mjs
 ```
-
-Struktur di atas merupakan gambaran awal backend yang akan diperiksa dan disesuaikan selama pengembangan RuangKu PWS.
 
 ---
 
 ## 🚀 Installation & Setup
 
-### 1. Clone repository
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/bebyayu246/0246_RuangKu_PWS.git
 ```
 
-### 2. Masuk ke folder project
+### 2. Masuk ke Folder Project
 
 ```bash
 cd 0246_RuangKu_PWS
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Konfigurasi environment
+### 4. Konfigurasi Environment
 
-Buat file `.env` pada folder utama backend, kemudian sesuaikan konfigurasi database, autentikasi, dan environment lainnya berdasarkan kebutuhan backend.
+Buat file `.env` pada folder utama proyek.
 
-Contoh konfigurasi:
+Contoh konfigurasi environment:
 
 ```env
 PORT=3000
 
-DB_NAME=nama_database
-DB_USER=nama_user
-DB_PASSWORD=password_database
-DB_HOST=localhost
-DB_PORT=5432
+DATABASE_URL=your_supabase_postgresql_connection_string
 
-JWT_SECRET=secret_key
-REFRESH_TOKEN_SECRET=refresh_secret_key
+JWT_SECRET=your_jwt_secret
+JWT_REFRESH_SECRET=your_jwt_refresh_secret
 ```
 
-Konfigurasi tersebut merupakan contoh awal dan akan disesuaikan dengan database serta kode backend PWS.
+Sesuaikan konfigurasi dengan database dan kebutuhan backend.
 
-### 5. Jalankan server
+**Catatan keamanan:** Jangan mengunggah file `.env`, password database, JWT Secret, atau kredensial pribadi ke repository GitHub.
+
+### 5. Menjalankan Backend
 
 ```bash
 npm run dev
 ```
 
-### 6. Pengujian API
+Backend berjalan secara lokal pada port 3000 jika konfigurasi PORT menggunakan nilai tersebut.
 
-Pengujian endpoint REST API direncanakan menggunakan Postman dan Swagger UI setelah backend disesuaikan dengan kebutuhan proyek PWS.
+### 6. Menjalankan Frontend
+
+Buka terminal baru, kemudian jalankan:
+
+```bash
+npm run dev:client
+```
+
+Vite akan menampilkan alamat lokal frontend pada terminal.
+
+### 7. Menjalankan Backend dan Frontend Bersamaan
+
+```bash
+npm run dev:all
+```
+
+### 8. Build Frontend
+
+```bash
+npm run build
+```
+
+### 9. Mengakses Dokumentasi API
+
+Setelah backend berjalan, buka:
+
+```text
+http://localhost:3000/api-docs
+```
+
+Dokumentasi API dapat digunakan untuk melihat endpoint, request, response, serta melakukan pengujian melalui Swagger UI.
 
 ---
 
 ## 📊 Development Progress
 
-Berikut merupakan catatan perkembangan pengembangan proyek RuangKu PWS berdasarkan aktivitas harian dan riwayat Git Commit.
+Berikut merupakan catatan perkembangan pengembangan proyek RuangKu PWS berdasarkan aktivitas pengerjaan dan riwayat Git Commit.
 
-🗓️ Progres 28 Desember 2026 — Persiapan Proyek dan Konfigurasi GitHub
+### 🗓️ Progres 28 Desember 2026 — Persiapan Proyek dan Konfigurasi GitHub
 
 - Menentukan RuangKu sebagai proyek Pengembangan Web Service (PWS).
 - Menyiapkan backend RuangKu dari proyek PAM sebagai dasar pengembangan PWS.
 - Memeriksa struktur folder awal backend menggunakan Visual Studio Code.
-- Memeriksa ketersediaan folder konfigurasi, controller, middleware, model, routes, scripts, dan services.
 - Memeriksa file konfigurasi utama backend seperti `app.js`, `server.js`, dan `database.js`.
-- Memeriksa file `package.json` dan `package-lock.json` pada backend.
-- Menginisialisasi Git pada folder backend menggunakan `git init`.
+- Memeriksa konfigurasi dependensi backend.
+- Menginisialisasi Git pada folder proyek.
 - Mengatur branch utama Git menjadi `main`.
-- Membuat repository GitHub dengan nama `0246_RuangKu_PWS`.
-- Menghubungkan repository lokal dengan repository GitHub menggunakan remote origin.
-- Memeriksa konfigurasi `.gitignore` agar folder dependensi dan file environment tidak ikut diunggah.
-- Menyusun rencana pengunggahan file backend secara bertahap.
-- Menyiapkan commit konfigurasi awal proyek RuangKu PWS.
-- Menyiapkan commit konfigurasi dependensi backend.
-- Memisahkan konfigurasi Firebase lama dari rencana pengembangan RuangKu PWS.
-- Mengidentifikasi kebutuhan penyesuaian backend dari MySQL menuju PostgreSQL.
-- Menyiapkan rencana pengembangan frontend RuangKu PWS.
-- Menyiapkan dokumentasi progres harian pada file `README.md`.
+- Membuat repository GitHub `0246_RuangKu_PWS`.
+- Menghubungkan repository lokal dengan repository GitHub.
+- Mengatur `.gitignore` agar file environment dan folder dependensi tidak ikut diunggah.
+- Menyusun pengunggahan file proyek secara bertahap melalui Git Commit.
+- Mengidentifikasi kebutuhan migrasi database dari MySQL ke PostgreSQL.
+- Menyiapkan pengembangan frontend RuangKu.
+- Menyusun dokumentasi awal proyek pada README.
 
-🗓️ Progres 29 Desember 2026 — Pengembangan Frontend, Integrasi API, Migrasi Supabase, dan Swagger Docs
+### 🗓️ Progres 29 Desember 2026 — Pengembangan Frontend, Integrasi API, Supabase, dan Deployment
 
-- Membangun fondasi frontend RuangKu menggunakan React.js, Vite, Tailwind CSS, Axios, React Router DOM, dan Lucide React.
-- Menyatukan struktur frontend dan backend dalam satu proyek root dengan script `dev:client`, `dev:all`, `build`, dan `lint:client`.
-- Menerapkan tema desain merah RuangKu (`#DC2626`) serta membuat komponen UI reusable (`Sidebar`, `Navbar`, `Button`, `Input`, `Card`, `Badge`, `Modal`, `SearchBar`, `Table`, `Loading`, `EmptyState`, `ErrorMessage`, `PageHeader`, `StatCard`, `ConfirmDialog`).
-- Membuat halaman autentikasi (`Login` dan `Register`), layout responsif User dan Admin, serta seluruh halaman fitur User (Dashboard, Gedung, Ruangan, Detail Ruangan, Pengajuan Peminjaman, Riwayat Peminjaman, Notifikasi, Profil).
-- Membuat seluruh halaman manajemen Admin (Dashboard Admin, Kelola Gedung, Kelola Ruangan + Fasilitas Ruangan, Kelola Fasilitas, Kelola Jadwal, Kelola Peminjaman, Profil Admin).
-- Mengintegrasikan seluruh halaman frontend dengan REST API backend RuangKu, termasuk penanganan JWT Access Token, Refresh Token otomatis, dan pembatasan akses berbasis role (`ProtectedRoute`).
-- Menambahkan validasi kesesuaian nama ruangan dengan gedung, batas tanggal peminjaman minimal hari ini, penguncian pembatalan jika sudah disetujui admin, validasi alasan penolakan admin, serta auto-logout idle 5 menit khusus user.
-- Memigrasikan koneksi database Sequelize dari MySQL lokal ke PostgreSQL cloud menggunakan **Supabase** (`pg` dan `pg-hstore`) dan membuat seluruh tabel melalui `createTables.js`.
-- Menambahkan dokumentasi REST API interaktif menggunakan **Swagger / OpenAPI** pada endpoint `/api-docs` dan `/api-docs.json` lengkap dengan autentikasi Bearer Token.
-- Menyiapkan konfigurasi deployment **Vercel** (`vercel.json` dan `api/index.js`) serta penyajian build frontend (`dist/`) di Express.
-- Menguji aplikasi secara menyeluruh (lint, build produksi, koneksi Supabase, dan endpoint `/api/health` serta `/api-docs`).
+- Mengembangkan frontend RuangKu menggunakan React.js, Vite, Tailwind CSS, Axios, React Router DOM, dan Lucide React.
+- Menggabungkan frontend dan backend dalam satu repository proyek.
+- Menerapkan tema desain merah RuangKu dengan komponen UI yang dapat digunakan kembali.
+- Membuat halaman Login dan Register.
+- Membuat Dashboard User dan Dashboard Admin.
+- Membuat halaman informasi gedung, ruangan, detail ruangan, pengajuan peminjaman, riwayat peminjaman, notifikasi, dan profil.
+- Membuat halaman pengelolaan gedung, ruangan, fasilitas, jadwal, dan peminjaman untuk Admin.
+- Mengintegrasikan frontend dengan REST API backend menggunakan Axios.
+- Menerapkan autentikasi JWT Access Token dan Refresh Token.
+- Menerapkan pembatasan akses berdasarkan role User dan Admin.
+- Menyesuaikan konfigurasi database Sequelize untuk PostgreSQL menggunakan Supabase.
+- Menggunakan PostgreSQL cloud sebagai database aplikasi.
+- Menambahkan dokumentasi REST API menggunakan Swagger / OpenAPI.
+- Menyediakan dokumentasi API melalui endpoint `/api-docs`.
+- Menambahkan konfigurasi deployment Vercel.
+- Melakukan pengujian koneksi database dan endpoint API yang tersedia.
+- Memeriksa akses website, dokumentasi Swagger, dan API Health Check secara online.
+- Menyiapkan akun User dan Admin untuk pengujian aplikasi.
 
+---
+
+## 📌 Project Information
+
+**Project Name:** RuangKu
+
+**Course:** Pengembangan Web Service (PWS)
+
+**Institution:** Universitas Muhammadiyah Yogyakarta (UMY)
+
+**Faculty:** Fakultas Pertanian dan Teknik (Fapertek)
+
+**Year:** 2026
+
+**Repository:** 0246_RuangKu_PWS
+
+---
+
+Developed as a Final Project for Pengembangan Web Service (PWS). 🏢🌷
