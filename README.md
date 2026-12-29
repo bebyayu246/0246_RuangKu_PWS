@@ -217,3 +217,17 @@ Berikut merupakan catatan perkembangan pengembangan proyek RuangKu PWS berdasark
 - Menyiapkan rencana pengembangan frontend RuangKu PWS.
 - Menyiapkan dokumentasi progres harian pada file `README.md`.
 
+🗓️ Progres 29 Desember 2026 — Pengembangan Frontend, Integrasi API, Migrasi Supabase, dan Swagger Docs
+
+- Membangun fondasi frontend RuangKu menggunakan React.js, Vite, Tailwind CSS, Axios, React Router DOM, dan Lucide React.
+- Menyatukan struktur frontend dan backend dalam satu proyek root dengan script `dev:client`, `dev:all`, `build`, dan `lint:client`.
+- Menerapkan tema desain merah RuangKu (`#DC2626`) serta membuat komponen UI reusable (`Sidebar`, `Navbar`, `Button`, `Input`, `Card`, `Badge`, `Modal`, `SearchBar`, `Table`, `Loading`, `EmptyState`, `ErrorMessage`, `PageHeader`, `StatCard`, `ConfirmDialog`).
+- Membuat halaman autentikasi (`Login` dan `Register`), layout responsif User dan Admin, serta seluruh halaman fitur User (Dashboard, Gedung, Ruangan, Detail Ruangan, Pengajuan Peminjaman, Riwayat Peminjaman, Notifikasi, Profil).
+- Membuat seluruh halaman manajemen Admin (Dashboard Admin, Kelola Gedung, Kelola Ruangan + Fasilitas Ruangan, Kelola Fasilitas, Kelola Jadwal, Kelola Peminjaman, Profil Admin).
+- Mengintegrasikan seluruh halaman frontend dengan REST API backend RuangKu, termasuk penanganan JWT Access Token, Refresh Token otomatis, dan pembatasan akses berbasis role (`ProtectedRoute`).
+- Menambahkan validasi kesesuaian nama ruangan dengan gedung, batas tanggal peminjaman minimal hari ini, penguncian pembatalan jika sudah disetujui admin, validasi alasan penolakan admin, serta auto-logout idle 5 menit khusus user.
+- Memigrasikan koneksi database Sequelize dari MySQL lokal ke PostgreSQL cloud menggunakan **Supabase** (`pg` dan `pg-hstore`) dan membuat seluruh tabel melalui `createTables.js`.
+- Menambahkan dokumentasi REST API interaktif menggunakan **Swagger / OpenAPI** pada endpoint `/api-docs` dan `/api-docs.json` lengkap dengan autentikasi Bearer Token.
+- Menyiapkan konfigurasi deployment **Vercel** (`vercel.json` dan `api/index.js`) serta penyajian build frontend (`dist/`) di Express.
+- Menguji aplikasi secara menyeluruh (lint, build produksi, koneksi Supabase, dan endpoint `/api/health` serta `/api-docs`).
+
