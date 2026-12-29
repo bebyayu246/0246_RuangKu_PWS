@@ -1,5 +1,9 @@
 const express = require("express");
 const cors = require("cors");
+const fs = require("fs");
+const path = require("path");
+const swaggerUi = require("swagger-ui-express");
+const swaggerSpec = require("./config/swagger");
 
 const buildingRoutes = require("./routes/buildingRoutes");
 const roomRoutes = require("./routes/roomRoutes");
@@ -47,8 +51,27 @@ app.use("/api/profile", profileRoutes);
 // Perangkat Firebase
 app.use("/api/devices", deviceRoutes);
 
-// Halaman utama API
-app.get("/", (req, res) => {
+// Dokumentasi Swagger / OpenAPI
+app.get("/api-docs.json", (req, res) => {
+    return res.status(200).json(swaggerSpec);
+});
+
+app.use(
+    "/api-docs",
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerSpec, {
+        customSiteTitle: "RuangKu API Docs",
+        customCssUrl:
+            "https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui.min.css",
+        customJs: [
+            "https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui-bundle.min.js",
+            "https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui-standalone-preset.min.js"
+        ]
+    })
+);
+
+// Halaman utama API (fallback jika dist/ belum di-build)
+app.get("/api", (req, res) => {
     return res.status(200).json({
         success: true,
         message: "API RuangKu berhasil dijalankan!"
@@ -63,5 +86,14 @@ app.get("/api/health", (req, res) => {
         status: "OK"
     });
 });
+
+// Menyajikan hasil build frontend (dist/) jika tersedia untuk mode 1-port
+const distPath = path.join(__dirname, "dist");
+if (fs.existsSync(distPath)) {
+    app.use(express.static(distPath));
+    app.get(/^\/(?!api).*/, (req, res) => {
+        return res.sendFile(path.join(distPath, "index.html"));
+    });
+}
 
 module.exports = app;
